@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IFTAR BET</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b1c2c;
+    color: white;
+}
+
+/* HEADER */
+.header {
+    background: #102b4a;
+    padding: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    color: gold;
+    text-align: center;
+}
+
+/* MAIN */
+.container {
+    display: flex;
+}
+
+/* LEFT */
+.left {
+    width: 70%;
+    padding: 15px;
+}
+
+/* RIGHT (DESKTOP) */
+.right {
+    width: 30%;
+    background: #081421;
+    padding: 15px;
+    border-left: 2px solid #1e3a5f;
+}
+
+/* MATCH */
+.match {
+    background: #112d4e;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.title {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+/* ODDS */
+.odds {
+    display: flex;
+    gap: 8px;
+}
+
+.odd {
+    background: #1e3a5f;
+    padding: 12px;
+    flex: 1;
+    text-align: center;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.odd:hover {
+    background: gold;
+    color: black;
+}
+
+.active {
+    background: gold;
+    color: black;
+}
+
+/* INPUT + BUTTON */
+input, button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+button {
+    background: gold;
+    border: none;
+    font-weight: bold;
+}
+
+/* RESULT */
+.result {
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .left, .right {
+        width: 100%;
+    }
+
+    /* ticket fixed bottom */
+    .right {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        border-top: 2px solid #1e3a5f;
+        border-left: none;
+        z-index: 1000;
+    }
+
+    body {
+        padding-bottom: 220px; /* space for ticket */
+    }
+
+    .header {
+        font-size: 18px;
+    }
+
+    .odd {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">IFTAR BET</div>
+
+<div class="container">
+
+    <div class="left">
+        <div class="match">
+            <div class="title">Колку пати ќе ѕвони Перо  (Утре)</div>
+
+            <div class="odds">
+                <div class="odd" onclick="selectOdd(this, 0, 'Нема коефициент')">&lt;0.5</div>
+                <div class="odd" onclick="selectOdd(this, 1.2, 'Под 1.5')">1.2</div>
+                <div class="odd" onclick="selectOdd(this, 1.7, 'Под 2.5')">1.7</div>
+                <div class="odd" onclick="selectOdd(this, 2.5, '3+')">2.5</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="right">
+        <h3>Тикет</h3>
+        <div id="selection">Нема селекција</div>
+
+        <input type="number" id="bet" placeholder="Влог (денари)">
+        <button onclick="calc()">Пресметај</button>
+
+        <div class="result" id="result"></div>
+    </div>
+
+</div>
+
+<script>
+let selectedCoef = 0;
+let selectedText = "";
+
+function selectOdd(el, coef, text) {
+    document.querySelectorAll('.odd').forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+
+    selectedCoef = coef;
+    selectedText = text;
+
+    document.getElementById("selection").innerHTML =
+        "Избрано: " + text + " | коеф: " + (coef || "—");
+}
+
+function calc() {
+    let bet = parseFloat(document.getElementById("bet").value);
+
+    if (!selectedCoef) {
+        document.getElementById("result").innerHTML = "Нема коефициент!";
+        return;
+    }
+
+    if (isNaN(bet)) {
+        document.getElementById("result").innerHTML = "Внеси влог!";
+        return;
+    }
+
+    let win = bet * selectedCoef;
+
+    document.getElementById("result").innerHTML =
+        "Можна добивка: " + win.toFixed(2) + " ден.";
+}
+</script>
+
+</body>
+</html>
